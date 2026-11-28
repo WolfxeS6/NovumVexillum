@@ -21,6 +21,7 @@ focus_tree = {
 		x = 5
 		y = 0
 		completion_reward = {
+			promote_character = CZE_milos_zeman
 		}
 	}
 
@@ -45,6 +46,36 @@ focus_tree = {
 			add_days_mission_timeout = {
 				mission = CZE_construction_of_the_temelin_power_plant
 				days = -500
+			}
+		}
+	}
+
+	focus = {
+		id = CZE_akce_ciste_ruce
+		icon = GFX_focus_ARG_crackdown_on_corruption
+		prerequisite = {
+			focus = CZE_victory_of_the_cssd_1998
+		}
+		cost = 5
+		x = 0
+		y = 1
+		relative_position_id = CZE_victory_of_the_cssd_1998
+		completion_reward = {
+			add_timed_idea = {
+				idea = CZE_akce_ciste_ruce_ns
+				days = 1080
+			}
+			custom_effect_tooltip = CZE_akce_ciste_ruce_success_effect_tt
+			effect_tooltip = {
+				add_political_power = 200
+				add_stability = 0.05
+				#TODO: When adding Jaroslav Bašta give him some good trait
+			}
+			custom_effect_tooltip = CZE_akce_ciste_ruce_fail_effect_tt
+			effect_tooltip = {
+				add_political_power = -150
+				add_stability = -0.05
+				#TODO: When adding Jaroslav Bašta give him some bad trait
 			}
 		}
 	}
