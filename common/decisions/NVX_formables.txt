@@ -1,60 +1,45 @@
 NVX_formable_cat = {
-	#rename_kaliningrad_to_konigsberg = {
-	#	#icon = generic_industry
-		
-	#	available = {
-			
-	#	}
-		
-	#	visible = {
-	#		original_tag = GER
-	#		owns_state = 741
-	#	}
-		
-	#	fire_only_once = yes
-		
-	#	cost = 50
-		
-	#	complete_effect = {
-	#		set_province_name = { id = 6332 name = "Königsberg"}
-	#		GER = { add_state_core = 741 }
-	#		741 = { set_state_name = "Prussia" }
-	#	}
-		
-	#	ai_will_do = {
-	#		base = 10
-	#	}
-	#}
-	
-	rename_istanbul_to_constantinople = {
-		#icon = generic_industry
-		
-		available = {
-			
-		}
-		
-		visible = {
+
+	GRE_integrate_constantinopole = {
+
+		icon = infiltrate_state
+
+		allowed = {
 			original_tag = GRE
-			owns_state = 341
 		}
-		
+
+		on_map_mode = map_and_decisions_view
+
+		state_target = yes
+
+		targets = {
+			341
+		}
+
+		target_trigger = {
+			FROM = {
+				is_owned_and_controlled_by = GRE
+			}
+		}
+
 		fire_only_once = yes
-		
+
 		cost = 50
-		
-		complete_effect = {
-			set_province_name = { id = 9833 name = formables_prov_9833 }
-			GRE = { add_state_core = 341 }
-			341 = { set_state_name = formables_341 }
+
+		days_remove = 90
+
+		remove_effect = {
+			add_state_core = FROM
 		}
-		
+
 		ai_will_do = {
 			base = 10
 		}
 	}
 	
 	GER_form_annex_austria = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
 		
 		available = {
 			AUS = {
@@ -154,7 +139,9 @@ NVX_formable_cat = {
 	}
 	
 #	KOR_form_three_kingdoms = {
-#		#icon = generic_industry
+#		
+#
+#		icon = infiltrate_state
 #		
 #		available = {
 #			owns_state = 525
@@ -192,14 +179,14 @@ NVX_formable_cat = {
 #	}
 	
 	ZIM_form_rhodesia = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
 		
-		available = {
-			
+		allowed = {
+			original_tag = ZIM
 		}
 		
 		visible = {
-			original_tag = ZIM
 			has_government = conservative
 		}
 		
@@ -221,7 +208,20 @@ NVX_formable_cat = {
 	}
 	
 	YUG_form_yugoslavia = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			OR = {
+				original_tag = SER
+				original_tag = BOS
+				original_tag = CRO
+				original_tag = MAC
+				original_tag = SLV
+				original_tag = MNT
+				original_tag = KOS
+			}
+		}
 		
 		available = {
 			owns_state = 107
@@ -258,15 +258,6 @@ NVX_formable_cat = {
 		visible = {
 			NOT = { has_cosmetic_tag = YUG }
 			NOT = { has_cosmetic_tag = simple_YUG }
-			OR = {
-				original_tag = SER
-				original_tag = BOS
-				original_tag = CRO
-				original_tag = MAC
-				original_tag = SLV
-				original_tag = MNT
-				original_tag = KOS
-			}
 		}
 		
 		fire_only_once = yes
@@ -321,7 +312,12 @@ NVX_formable_cat = {
 	}
 	
 	CSA_form_golden_circle = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			original_tag = CSA
+		}
 		
 		available = {
 			owns_state = 315
@@ -378,7 +374,6 @@ NVX_formable_cat = {
 		}
 		
 		visible = {
-			original_tag = CSA
 			owns_state = 375
 			owns_state = 374
 			owns_state = 372
@@ -411,7 +406,15 @@ NVX_formable_cat = {
 	}
 	
 	AUSHUN_form_austria_hungary = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			OR = {
+				original_tag = AUS
+				original_tag = HUN
+			}
+		}
 		
 		available = {
 			owns_state = 153
@@ -424,13 +427,6 @@ NVX_formable_cat = {
 			owns_state = 43
 			owns_state = 154
 			owns_state = 962
-		}
-		
-		visible = {
-			OR = {
-				original_tag = AUS
-				original_tag = HUN
-			}
 		}
 		
 		fire_only_once = yes
@@ -489,7 +485,8 @@ NVX_formable_cat = {
 				add_state_claim = 1145
 				add_state_claim = 978
 				add_state_claim = 977
-				add_state_claim = 6626
+				add_state_claim = 1276
+				add_state_claim = 1277
 				add_state_claim = 104
 				add_state_claim = 848
 				add_state_claim = 850
@@ -509,7 +506,12 @@ NVX_formable_cat = {
 	}
 	
 	TUR_form_ottoman_empire = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			original_tag = TUR
+		}
 		
 		available = {
 			count_triggers = {
@@ -567,7 +569,6 @@ NVX_formable_cat = {
 		}
 		
 		visible = {
-			original_tag = TUR
 			owns_state = 341
 			owns_state = 347
 			owns_state = 356
@@ -681,7 +682,15 @@ NVX_formable_cat = {
 	}
 	
 	CZESLO_form_czechoslovakia = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			OR = {
+				original_tag = CZE
+				original_tag = SLO
+			}
+		}
 		
 		available = {
 			owns_state = 69
@@ -691,13 +700,6 @@ NVX_formable_cat = {
 			owns_state = 70
 			owns_state = 71
 			owns_state = 664
-		}
-		
-		visible = {
-			OR = {
-				original_tag = CZE
-				original_tag = SLO
-			}
 		}
 		
 		fire_only_once = yes
@@ -737,7 +739,16 @@ NVX_formable_cat = {
 	}
 	
 	IRQJORPAL_form_arabfed = {
-		#icon = generic_industry
+
+		icon = infiltrate_state
+
+		allowed = {
+			OR = {
+				original_tag = IRQ
+				original_tag = JOR
+				original_tag = PAL
+			}
+		}
 		
 		available = {
 			owns_state = 815
@@ -759,14 +770,6 @@ NVX_formable_cat = {
 			OR = {
 				has_idea = centralization_federal
 				has_idea = centralization_confederate
-			}
-		}
-		
-		visible = {
-			OR = {
-				original_tag = IRQ
-				original_tag = JOR
-				original_tag = PAL
 			}
 		}
 		

@@ -139,7 +139,7 @@ focus_tree = {
 		}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			has_war = no
 		}
 
@@ -237,7 +237,7 @@ focus_tree = {
 		}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			has_war = no
 		}
 
@@ -504,7 +504,10 @@ focus_tree = {
 					hours = 8
 				}
 			}
-			create_faction = swiss_alliance
+			create_faction_from_template = {
+				template = faction_template_defensive_democratic
+				name = swiss_alliance
+			}
 		}
 
 		ai_will_do = {
@@ -536,7 +539,7 @@ focus_tree = {
 		}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			has_democratic_form_of_government = yes
 			USA = {
 				has_democratic_form_of_government = yes
@@ -616,7 +619,7 @@ focus_tree = {
 
 	focus = {
 		id = SWI_european_investment_opportunities
-		icon = GFX_goal_Business_Deal
+		icon = CHI_profit_deal
 
 		x = -6
 		y = 4
@@ -677,7 +680,7 @@ focus_tree = {
 			is_faction_leader = yes
 			LIC = {
 				is_in_faction = no
-				is_puppet = no
+				is_subject = no
 			}
 		}
 
@@ -714,7 +717,7 @@ focus_tree = {
 			is_faction_leader = yes
 			AUS = {
 				is_in_faction = no
-				is_puppet = no
+				is_subject = no
 			}
 		}
 
@@ -825,19 +828,19 @@ focus_tree = {
 		mutually_exclusive = {}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			is_in_faction_with = AUS
 			is_in_faction_with = LIC
 			AUS = {
 				OR = {
-					is_puppet = no
-					is_puppet_of = SWI
+					is_subject = no
+					is_subject_of = SWI
 				}
 			}
 			LIC = {
 				OR = {
-					is_puppet = no
-					is_puppet_of = SWI
+					is_subject = no
+					is_subject_of = SWI
 				}
 			}
 		}
@@ -936,10 +939,10 @@ focus_tree = {
 			is_in_faction_with = FRA
 			is_in_faction_with = ITA
 			OR = {
-				is_puppet = no
-				is_puppet_of = GER
-				is_puppet_of = FRA
-				is_puppet_of = ITA
+				is_subject = no
+				is_subject_of = GER
+				is_subject_of = FRA
+				is_subject_of = ITA
 			}
 		}
 
@@ -1041,9 +1044,9 @@ focus_tree = {
 		}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			country_exists = LIC
-			LIC = { is_puppet = no }
+			LIC = { is_subject = no }
 			NOT = { is_in_faction_with = LIC }
 		}
 
@@ -1080,9 +1083,9 @@ focus_tree = {
 		mutually_exclusive = {}
 
 		available = {
-			is_puppet = no
+			is_subject = no
 			country_exists = AUS
-			AUS = { is_puppet = no }
+			AUS = { is_subject = no }
 			NOT = { is_in_faction_with = AUS }
 		}
 
@@ -1659,7 +1662,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_tech_bonus = {
-				name = nuke_bonus
+				name = nuclear_bonus
 				bonus = 0.5
 				category = nuclear
 			}
