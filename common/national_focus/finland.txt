@@ -3515,7 +3515,7 @@ focus_tree = {
 					parent_version = 0
 					modules = {
 						fixed_main_weapon_slot = light_mg_4x
-						engine_type_slot = engine_1_1x
+						engine_type_slot = engine_1_2x
 					}
 					design_team = mio:FIN_valtion_lentokonetehdas_organisation
 				}
@@ -3526,7 +3526,7 @@ focus_tree = {
 					modules = {
 						fixed_main_weapon_slot = light_mg_4x
 						fixed_auxiliary_weapon_slot_1 = light_mg_4x
-						engine_type_slot = engine_2_1x
+						engine_type_slot = engine_1_2x
 					}
 					design_team = mio:FIN_valtion_lentokonetehdas_organisation
 				}
@@ -3625,7 +3625,7 @@ focus_tree = {
 		icon = GFX_focus_SMB_purchase_aircraft
 		available = {
 			if = {
-				limit = { has_dynamic_modifier = { modifier = idea_eu_member } }
+				limit = { has_dynamic_modifier = { modifier = eu_member_modifier } }
 				country_exists = GER
 				OR = {
 					is_in_faction = no
@@ -5395,7 +5395,7 @@ focus_tree = {
 			}
 			division_template = {
 					name = "Rannikkojääkäridivisioona"
-					division_names_group = FIN_MAR_01
+					#division_names_group = FIN_MAR_01
 					regiments = {
 						marine = { x = 0 y = 0 }
 						marine = { x = 0 y = 1 }
@@ -6828,17 +6828,12 @@ focus_tree = {
 	focus = {
 		id = FIN_a_truly_finnish_government
 		icon = {
-			trigger = {
+			GFX_focus_goal_FIN_focus_ps = {
 				has_government = reactionary
 			}
-			value = GFX_focus_goal_FIN_focus_ps
+			GFX_focus_goal_FIN_focus_kd = yes
 		}
-		icon = {
-			trigger = {
-				NOT = { has_government = reactionary }
-			}
-			value = GFX_focus_goal_FIN_focus_kd
-		}
+		dynamic = yes
 		available = {
 			OR = {
 				has_government = conservative
@@ -7661,7 +7656,7 @@ focus_tree = {
 		id = FIN_oust_the_communist_party
 		icon = GFX_focus_GER_strike_at_the_rising_sun
 		available = {
-			Or {
+			Or = {
 				has_government = democratic_socialist
 				has_government = progressive
 			}
@@ -8090,7 +8085,21 @@ focus_tree = {
 			add_political_power = 75
 			add_command_power = 50
 			add_manpower = 5000
-			add_two_random_military_factories = yes
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
 			every_state = {
 				limit = {
 					OR = {
