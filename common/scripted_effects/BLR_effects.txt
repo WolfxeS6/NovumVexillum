@@ -752,3 +752,21 @@ BLR_increase_oligarhic_relations_by_10 = {
 	}
 	clamp_variable = { var = BRL_oligarchic_relations_var min = 0 max = 100 }
 }
+
+BLR_gather_allies_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_government = monarchist
+				has_government = fascist
+				has_government = reactionary
+			}
+			exists = yes
+			NOT = {
+				has_war_with = ROOT
+			}
+			is_subject = no
+		}
+		country_event = Belarus_Events_News.23
+	}
+}
