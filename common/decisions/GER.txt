@@ -1,9 +1,10 @@
-decisions_GER = {
-	unternehmenssteuerreform = {
-		visible = {
-			NOT = { has_country_flag = unternehmenssteuerreform }
+economic_policy = {
+	GER_unternehmenssteuerreform = {
+
+		allowed = {
+			original_tag = GER
 		}
-		
+
 		available = {
 			OR = {
 				has_government = social_democrat
@@ -11,52 +12,28 @@ decisions_GER = {
 				has_government = democratic_socialist
 			}
 		}
-		
+
 		icon = economy
-		
+
 		cost = 65
 		fire_only_once = yes
-		
+
 		complete_effect = {
 			add_stability = 0.02
 			create_random_factory_CIV_1 = yes
 		}
-		
+
 		ai_will_do = {
 			base = 2
 		}
 	}
-	End_of_the_Schuldkultur = {
-		visible = {
-			OR = {
-				has_government = nationalist
-				has_government = fascist
-			}
-		}
-		
-		available = {
-			OR = {
-				has_government = nationalist
-				has_government = fascist
-				has_war_support > 0.45
-			}
-		}
-		
-		icon = GFX_decision_generic_break_treaty
-		
-		cost = 400
-		fire_only_once = yes
-		
-		complete_effect = {
-			add_stability = 0.05
-			remove_ideas = idea_GER_german_legacy
-		}
-		
-		ai_will_do = {
-			base = 2
-		}
-	}
+
 	Hartz_I = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Hartz_I_and_II
 		}
@@ -79,6 +56,11 @@ decisions_GER = {
 		}
 	}
 	Hartz_II = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Hartz_I_and_II
 		}
@@ -94,8 +76,10 @@ decisions_GER = {
 		fire_only_once = yes
 		
 		complete_effect = {
-			remove_ideas = GER_Hartz_I_ideas
-			add_ideas = GER_Hartz_II_idea
+			swap_ideas = {
+				remove_idea = GER_Hartz_I_idea
+				add_idea = GER_Hartz_II_idea
+			}
 		}
 		
 		ai_will_do = {
@@ -103,6 +87,11 @@ decisions_GER = {
 		}
 	}
 	Hartz_III = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Hartz_I_and_II
 		}
@@ -118,8 +107,10 @@ decisions_GER = {
 		fire_only_once = yes
 		
 		complete_effect = {
-			remove_ideas = GER_Hartz_II_idea
-			add_ideas = GER_Hartz_III_idea
+			swap_ideas = {
+				remove_idea = GER_Hartz_II_idea
+				add_idea = GER_Hartz_III_idea
+			}
 		}
 		
 		ai_will_do = {
@@ -127,6 +118,11 @@ decisions_GER = {
 		}
 	}
 	Hartz_IV = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Hartz_I_and_II
 		}
@@ -142,15 +138,22 @@ decisions_GER = {
 		fire_only_once = yes
 		
 		complete_effect = {
-			remove_ideas = GER_Hartz_III_idea
-			add_ideas = GER_Hartz_IV_idea
+			swap_ideas = {
+				remove_idea = GER_Hartz_III_idea
+				add_idea = GER_Hartz_IV_idea
+			}
 		}
 		
 		ai_will_do = {
 			base = 100
 		}
 	}
-	Deregulate_the_Labour_Market = {
+	GER_deregulate_the_labor_market = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Solve_the_Unemployement_Crisis
 		}
@@ -176,6 +179,11 @@ decisions_GER = {
 		}
 	}
 	Lower_Non_Wage_Labour_Cost = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_Solve_the_Unemployement_Crisis
 		}
@@ -200,7 +208,15 @@ decisions_GER = {
 			base = 100
 		}
 	}
+}
+
+army_decisions = {
 	Modernize_the_Ground_Forces = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_A_Bundeswehr_Reform
 		}
@@ -228,6 +244,11 @@ decisions_GER = {
 		}
 	}
 	Army_Budget_Reforms = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_A_Bundeswehr_Reform
 		}
@@ -252,6 +273,11 @@ decisions_GER = {
 		}
 	}
 	Professionalize_the_Forces = {
+
+		allowed = {
+			original_tag = GER
+		}
+
 		visible = {
 			has_completed_focus = GER_A_Bundeswehr_Reform
 		}
@@ -277,6 +303,40 @@ decisions_GER = {
 		
 		ai_will_do = {
 			base = 100
+		}
+	}
+}
+
+political_actions = {
+	GER_end_of_the_schuldkultur = {
+
+		allowed = {
+			original_tag = GER
+		}
+
+		visible = {
+			OR = {
+				has_government = nationalist
+				has_government = fascist
+			}
+		}
+
+		available = {
+			has_war_support > 0.45
+		}
+
+		icon = GFX_decision_generic_break_treaty
+		
+		cost = 400
+		fire_only_once = yes
+		
+		complete_effect = {
+			add_stability = 0.05
+			remove_ideas = idea_GER_german_legacy
+		}
+		
+		ai_will_do = {
+			base = 2
 		}
 	}
 }

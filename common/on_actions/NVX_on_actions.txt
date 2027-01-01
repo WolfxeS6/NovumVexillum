@@ -72,9 +72,9 @@ on_actions = {
 			SOV = {
 				NVX_USSR_set_state_flags = yes
 			}
-			UKR = {
-				UKR_setup_armed_forces = yes
-			}
+			#UKR = {
+			#	UKR_setup_armed_forces = yes
+			#}
 			if = {
 				limit = {
 					has_game_rule = {
@@ -292,6 +292,22 @@ on_actions = {
 				}
 				if = {
 					limit = {
+						NOT = { has_global_flag = pts_disable_warfaring }
+						#has_army_manpower = {
+						#	size > 1000
+						#}
+					}
+					NVX_capricious_wars_check = yes
+				}
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					NVX_ECO_calc = yes
+					NVX_Event_manager_monthly = yes
+				}
+				if = {
+					limit = {
 						is_ai = yes
 					}
 					set_variable = { NVX_nofisc_division_capacity = num_of_factories }
@@ -448,7 +464,7 @@ on_actions = {
 			}
 			else_if = {
 				limit = {
-					HKN = { is_puppet_of = PRC }
+					HKN = { is_subject_of = PRC }
 					NOT = { has_global_flag = end_hong_kong_conflict }
 					has_war_with = ENG
 				}
@@ -456,30 +472,4 @@ on_actions = {
 			}
         }
     }
-	on_yearly = {
-		effect = {
-			if = {
-				limit = {
-					#country_exists = ROOT
-					NOT = {has_idea = Small_nation}
-				}
-				if = {
-					limit = {
-						NOT = { has_global_flag = pts_disable_warfaring }
-						#has_army_manpower = {
-						#	size > 1000
-						#}
-					}
-					NVX_capricious_wars_check = yes
-				}
-				if = {
-					limit = {
-						is_ai = yes
-					}
-					NVX_ECO_calc = yes
-					NVX_Event_manager_monthly = yes
-				}
-			}
-		}
-	}
 }

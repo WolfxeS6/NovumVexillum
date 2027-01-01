@@ -1,49 +1,54 @@
 decisions_SYR = {
 	SYR_Artillery_Bombardment_in_Golan = {
-	icon = infiltrate_state
-	cost = 50
-	available = {
-		has_completed_focus = SYR_Anti-Israeli_Bombing_Campaign
-	}
-	visible = {
-		#has_completed_focus = SYR_Artillery_Bombardment_in_Golan
-	}
+		icon = infiltrate_state
+		cost = 50
 
-	highlight_states = {
-		highlight_state_targets = {
-			state = 881
+		allowed = {
+			original_tag = SYR
 		}
-	}
-	days_remove = 5
-	fire_only_once = no
-	days_re_enable = 365
 
-	remove_effect = {
-		country_event = syria.18
-		#days_re_enable = 110
-		start_border_war = {
-			change_state_after_war = no
-			attacker = {
-				state = 1181
-				num_provinces = 1074
-				on_win = SYR_border_conflict.1
-				on_lose = SYR_border_conflict.2
-			}
+		available = {
+			has_completed_focus = SYR_Anti-Israeli_Bombing_Campaign
+		}
+		visible = {
+			#has_completed_focus = SYR_Artillery_Bombardment_in_Golan
+		}
 
-			defender = {
+		highlight_states = {
+			highlight_state_targets = {
 				state = 881
-				num_provinces = 13221
-				on_win = SYR_border_conflict.3
-				on_lose = SYR_border_conflict.4
 			}
 		}
+		days_remove = 5
+		fire_only_once = no
+		days_re_enable = 365
+
+		remove_effect = {
+			country_event = syria.18
+			#days_re_enable = 110
+			start_border_war = {
+				change_state_after_war = no
+				attacker = {
+					state = 1181
+					num_provinces = 1074
+					on_win = SYR_border_conflict.1
+					on_lose = SYR_border_conflict.2
+				}
+
+				defender = {
+					state = 881
+					num_provinces = 13221
+					on_win = SYR_border_conflict.3
+					on_lose = SYR_border_conflict.4
+				}
+			}
+		}
+		complete_effect  = {
+			add_threat = 1
+			add_war_support = 0.05
+			custom_effect_tooltip = NVX_decision_returns_days_365
+		}
 	}
-	complete_effect  = {
-		add_threat = 1
-		add_war_support = 0.05
-		custom_effect_tooltip = NVX_decision_returns_days_365
-	}
-}
 
 	SYR_Integrate_Jordan = {
 		icon = infiltrate_state

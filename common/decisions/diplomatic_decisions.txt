@@ -28,10 +28,14 @@ diplomatic_decisions = {
 #	}
 	
 	diplomacy_towards_palestine = {
+		allowed = {
+			NOT = {
+				original_tag = PAL
+				original_tag = ISR
+			}
+		}
 		visible = {
 			NOT = { has_country_flag = palestine_doctrine }
-			NOT = { original_tag = PAL }
-			NOT = { original_tag = ISR }
 			country_exists = PAL
 			country_exists = ISR
 			PAL = { is_subject = no }
@@ -41,8 +45,6 @@ diplomatic_decisions = {
 			is_subject = no
 			NOT = { has_war_with = PAL }
 			NOT = { has_war_with = ISR }
-		}
-		modifier = {
 		}
 		complete_effect = {
 			set_country_flag = palestine_doctrine
@@ -75,9 +77,13 @@ diplomatic_decisions = {
 	}
 	
 	diplomacy_towards_taiwan = {
+		allowed = {
+			NOT = {
+				original_tag = CHI
+				original_tag = PRC
+			}
+		}
 		visible = {
-			NOT = { original_tag = CHI }
-			NOT = { original_tag = PRC }
 			country_exists = CHI
 			country_exists = PRC
 			CHI = { is_subject = no }
@@ -87,8 +93,6 @@ diplomatic_decisions = {
 			is_subject = no
 			NOT = { has_war_with = CHI }
 			NOT = { has_war_with = PRC }
-		}
-		modifier = {
 		}
 		complete_effect = {
 			country_event = decision_event.1

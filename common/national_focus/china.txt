@@ -4955,15 +4955,150 @@
 
 		completion_reward = {
 			add_country_leader_trait = PRC_great_commander_trait
-			add_field_marshal_role = {
-				character = ROOT.GetLeader
-				traits={ old_guard politically_connected media_personality }
-				skill=3
-				attack_skill=1
-				defense_skill=3
-				planning_skill=3
-				logistics_skill=3
-				legacy_id=0
+			if = {
+				limit = {
+					has_country_leader = {
+						character = PRC_jiang_zemin
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = PRC_jiang_zemin
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						name = "Yan Mingfu"
+						ruling_only = yes
+					}
+				}
+				create_field_marshal = {
+					name = prc_yan_mingfu
+					picture = "yan_mingfu.dds"
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_li_peng
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_li_peng
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_xi_jinping
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_xi_jinping
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_Hu_Jintao
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_Hu_Jintao
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_li_keqiang
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_li_keqiang
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_hu_chunhua
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_hu_chunhua
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_leader = {
+						character = prc_zhang_dejiang
+						ruling_only = yes
+					}
+				}
+				add_field_marshal_role = {
+					character = prc_zhang_dejiang
+					traits={ old_guard politically_connected media_personality }
+					skill=3
+					attack_skill=1
+					defense_skill=3
+					planning_skill=3
+					logistics_skill=3
+					legacy_id=0
+				}
 			}
 		}
 		
@@ -11437,16 +11572,10 @@
 		dynamic = yes 
 		
 		icon = {
-			trigger = {
+			CHINESE_the_end_of_the_1999_crisis_taiwan = {
 				original_tag = CHI
 			}
-			value = CHINESE_the_end_of_the_1999_crisis_taiwan
-		}
-		icon = {
-			trigger = {
-				original_tag = PRC
-			}
-			value = CHINESE_the_end_of_the_1999_crisis
+			CHINESE_the_end_of_the_1999_crisis = yes
 		}
 
 		x = 8

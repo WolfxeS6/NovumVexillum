@@ -936,12 +936,12 @@ country_event = {
 		add_stability = -0.02
 		add_popularity = {
 			ideology = conservative
-			popularity = -0.075
+			popularity = 0.025
 		}
 		fourth_estate_reactionary_increase = yes
 		add_popularity = {
 			ideology = reactionary
-			popularity = 0.02
+			popularity = 0.05
 		}
 	}
 }
@@ -1242,5 +1242,35 @@ country_event = {
 		name = britain.42.o1
 		add_stability = -0.04
 		add_political_power = -50
+	}
+}
+country_event = {
+	id = britain.43 #foot and mouth
+	title = britain.43.t
+	desc = britain.43.d
+	picture = GFX_report_event_generic_parliament
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = britain.43.o1
+		trigger = {
+			always = no
+		}
+		add_to_variable = {
+			ENG_instability = 1
+		}
+		add_timed_idea = {
+			idea = ENG_foot_and_mouth2
+            days = 720
+		}
+	}
+	option = {
+		name = britain.43.o2
+		add_timed_idea = {
+			idea = ENG_foot_and_mouth
+            days = 360
+		}
 	}
 }
